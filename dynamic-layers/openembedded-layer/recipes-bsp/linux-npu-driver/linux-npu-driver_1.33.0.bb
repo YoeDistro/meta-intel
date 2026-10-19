@@ -46,6 +46,10 @@ DEPENDS = "level-zero dpkg-native level-zero-native"
 
 PACKAGES =+ "${PN}-firmware ${PN}-tests"
 
+# The NPU compiler is dlopen()ed at runtime from the driver's library directory.
+# Without it the driver cannot compile models (precompiled blobs still work).
+RRECOMMENDS:${PN} += "intel-npu-compiler"
+
 FILES:${PN}-firmware = "${nonarch_base_libdir}/firmware/updates/intel/vpu/*"
 FILES:${PN}-tests = "${bindir}"
 
