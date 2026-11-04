@@ -3,11 +3,11 @@ HOMEPAGE = "https://github.com/intel/linux-npu-driver"
 LICENSE = "Apache-2.0 AND MIT"
 LIC_FILES_CHKSUM = "file://LICENSE.md;md5=7b256470048be42466f7d10e1d6482e6 \
                     file://third-party-programs.txt;md5=709a31be7df69741673b3d97027abe8b \
-                    file://third_party/npu_compiler_elf/LICENSE;md5=5f51ea09f42b161b3013558e48d0fb20 \
+                    file://third_party/npu_compiler_elf/LICENCE;md5=7a50da024357474a9cd0e4da5b839a4d \
                    "
 
 SRC_URI = "git://github.com/intel/linux-npu-driver.git;protocol=https;name=linux-npu-driver;branch=main;lfs=1 \
-            git://github.com/openvinotoolkit/npu_plugin_elf.git;protocol=https;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/third_party/npu_compiler_elf;name=npu-compiler-elf;nobranch=1 \
+            git://github.com/openvinotoolkit/npu_compiler_elf.git;protocol=https;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/third_party/npu_compiler_elf;name=npu-compiler-elf;nobranch=1 \
             git://github.com/jbeder/yaml-cpp.git;protocol=https;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/third_party/yaml-cpp;name=yaml-cpp;nobranch=1 \
             git://github.com/intel/level-zero-vpu-extensions.git;protocol=https;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/third_party/level-zero-npu-extensions;name=lzvext;nobranch=1 \
             git://github.com/google/googletest.git;protocol=https;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/third_party/googletest;name=googletest;nobranch=1 \
@@ -15,10 +15,10 @@ SRC_URI = "git://github.com/intel/linux-npu-driver.git;protocol=https;name=linux
             file://0002-cmake-do-not-error-on-missing-field-initializers.patch \
         "
 
-SRCREV_linux-npu-driver = "81a0ceb5e4c57ea6802174a070fbdd2738d0a235"
-SRCREV_npu-compiler-elf = "82c444bcb9feb0f55fa33e18fbd711ec35426fba"
+SRCREV_linux-npu-driver = "fd49947db934dc67dda6f4287cec2664a303df27"
+SRCREV_npu-compiler-elf = "a301d97e0717fb797c79ec51f8cdc13152878700"
 SRCREV_yaml-cpp = "f7320141120f720aecc4c32be25586e7da9eb978"
-SRCREV_lzvext = "c7cb5d218ca14f6a81b3ef0bb89e718e9fcdba8e"
+SRCREV_lzvext = "f9ad3bf89c2418d714aef2e6b96a5aafb12a1971"
 SRCREV_googletest = "b514bdc898e2951020cbdca1304b75f5950d1f59"
 SRCREV_FORMAT = "linux-npu-driver_npu-compiler-elf_yaml-cpp_lzvext_googletest"
 
