@@ -10,7 +10,7 @@ inherit pkgconfig cmake
 
 SRC_URI = "git://github.com/ospray/rkcommon.git;protocol=https;branch=master \
             "
-SRCREV = "674d4cbb1fb9648820f96d05bc3e875db712ab9e"
+SRCREV = "cf2c43dfff439309779892a61bfb21a1289986cf"
 
 DEPENDS = "tbb"
 
