@@ -8,13 +8,12 @@ LICENSE = "Apache-2.0 AND MIT"
 LIC_FILES_CHKSUM = "file://LICENSE.md;md5=eca6ec6997e18db166db7109cdbe611c \
                     file://third_party/opencl_headers/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
 
-SRC_URI = "git://github.com/intel/compute-runtime.git;protocol=https;branch=releases/26.22 \
+SRC_URI = "git://github.com/intel/compute-runtime.git;protocol=https;branch=releases/26.44 \
            file://0002-Build-not-able-to-locate-cpp_generation_tool.patch \
            file://0003-external-ocloc.patch \
-           file://0006-test-excludes-include-cstdint.patch \
            "
 
-SRCREV = "17cc28c7c31f692219bd0c2c082bd5d01388682e"
+SRCREV = "77d21ec752a6abd7f1b34c85decbff25766b64aa"
 
 DEPENDS += " intel-graphics-compiler gmmlib libva qemu-native"
 
@@ -48,6 +47,8 @@ EXTRA_OECMAKE:append:class-target = " \
 # (not -Wno-error=): the option does not exist on GCC 15, where -Wno-error=<unknown> is a
 # hard error, while -Wno-<unknown> is tolerated. Harmless on GCC 16, where it disables it.
 CXXFLAGS:append = " -Wno-sfinae-incomplete"
+# Keep -Werror globally but do not fail on -Wattributes (seen with newer compute-runtime).
+CXXFLAGS:append = " -Wno-error=attributes"
 
 PACKAGECONFIG ??= ""
 PACKAGECONFIG[levelzero] = "-DBUILD_WITH_L0=ON, -DBUILD_WITH_L0=OFF, level-zero"
