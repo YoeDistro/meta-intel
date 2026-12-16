@@ -17,10 +17,10 @@ SECTION = "x11"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://COPYING;md5=2e48940f94acb0af582e5ef03537800f"
 
-SRC_URI = "git://github.com/intel/libva.git;protocol=https;branch=v2.23-branch \
+SRC_URI = "git://github.com/intel/libva.git;protocol=https;branch=v2.24-branch \
           "
 
-SRCREV = "dbf83dc3b1ce6bad46e1628aaf2da5ef731157b8"
+SRCREV = "710eb465c6277ee2cac3e6948767b01eebe7e77a"
 
 # Match only X.Y.Z release tags; skip the legacy date (20130827) and
 # wwNN-video weekly tags that otherwise resolve to a bogus newer version.
