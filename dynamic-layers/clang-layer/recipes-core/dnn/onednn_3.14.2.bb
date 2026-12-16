@@ -14,7 +14,7 @@ inherit pkgconfig cmake ptest
 
 DNN_BRANCH = "rls-v${@'.'.join(d.getVar('PV').split('.')[0:2])}"
 
-SRCREV = "c8c37fdbecb5aa4dcf5ea7e77fba0fd1a98bd16f"
+SRCREV = "4db284662a37cf46401655b5ee99391d9de52c00"
 SRC_URI = "git://github.com/oneapi-src/oneDNN.git;branch=${DNN_BRANCH};protocol=https \
            file://run-ptest \
            "
