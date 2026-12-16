@@ -7,7 +7,7 @@ LICENSE = "BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=bd50e7e2ac1189caa30191dabbf7ecfb"
 
 SRC_URI = "git://github.com/intel/intel-cmt-cat;protocol=https;branch=master"
-SRCREV = "dae129762e411d0d4709c74bc143d93475aeea11"
+SRCREV = "7919b1750aea55c150d471044c8d43276a4b23f3"
 
 COMPATIBLE_HOST = '(x86_64).*-linux'
 COMPATIBLE_HOST:libc-musl = "null"
