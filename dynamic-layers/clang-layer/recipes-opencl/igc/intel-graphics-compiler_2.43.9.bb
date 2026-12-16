@@ -8,7 +8,7 @@ LIC_FILES_CHKSUM = "file://IGC/BiFModule/Implementation/ExternalLibraries/libclc
                     file://LICENSE.md;md5=488d74376edf2765f6e78d271543dde3 \
                     file://NOTICES.txt;md5=b81a52411c84df3419f20bad4d755880"
 
-SRC_URI = "git://github.com/intel/intel-graphics-compiler.git;protocol=https;name=igc;branch=releases/2.36.x \
+SRC_URI = "git://github.com/intel/intel-graphics-compiler.git;protocol=https;name=igc;branch=releases/2.43.x \
            git://github.com/intel/vc-intrinsics.git;protocol=https;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/vc-intrinsics;name=vc;nobranch=1 \
            git://github.com/KhronosGroup/SPIRV-Tools.git;protocol=https;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/SPIRV-Tools;name=spirv-tools;branch=main \
            git://github.com/KhronosGroup/SPIRV-Headers.git;protocol=https;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/SPIRV-Headers;name=spirv-headers;branch=main \
@@ -16,15 +16,15 @@ SRC_URI = "git://github.com/intel/intel-graphics-compiler.git;protocol=https;nam
            file://0001-BiF-CMakeLists.txt-remove-opt-from-DEPENDS.patch \
            file://0001-external-SPIRV-Tools-change-path-to-tools-and-header.patch \
            file://0001-Build-not-able-to-locate-BiFManager-bin.patch \
-           file://0001-BiFModuleCache-guard-TARGET_FILE-with-prebuilt-LLVM.patch \
            file://0001-IRBuilderGenerator_exe-error-while-loading-shared-li.patch \
            file://0001-BiFModule-add-signed-offset-vloadn-vstoren-builtins.patch \
+           file://0001-dllInterfaceCompute-avoid-Module-dump-in-release-LLVM.patch \
            "
 
 SRC_URI:append:class-native = " file://0001-fix-tblgen.patch"
 
-SRCREV_igc = "53a9734e8b444ef867a1f7f580fbbcee2acc32ee"
-SRCREV_vc = "27f7c4f34738f5eaf7a045b77edf8d9e034443d8"
+SRCREV_igc = "68759eeda7094ede9682fe61d647cf53efc3b6fd"
+SRCREV_vc = "e2bb84f509f613b0e36bd131c3a90800b4fe8f88"
 SRCREV_spirv-tools = "28a883ba4c67f58a9540fb0651c647bb02883622"
 SRCREV_spirv-headers = "b8a32968473ce852a809b9de5f04f02a5a9dfa78"
 

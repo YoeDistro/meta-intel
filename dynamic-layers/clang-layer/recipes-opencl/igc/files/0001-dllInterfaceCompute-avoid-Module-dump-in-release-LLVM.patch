@@ -1,0 +1,33 @@
+From 5d7c1e0a9b3f4c2d8e6a1b0f7c3d9e2a4b6c8d01 Mon Sep 17 00:00:00 2001
+From: Yogesh Tyagi <yogesh.tyagi@intel.com>
+Date: Wed, 16 Dec 2026 15:00:00 +0530
+Subject: [PATCH] dllInterfaceCompute: avoid Module::dump() with release LLVM
+
+llvm::Module::dump() is only compiled into LLVM when assertions or
+LLVM_ENABLE_DUMP are enabled. The prebuilt release LLVM used by the
+OE build provides neither, so libigc.so fails to link with
+"undefined symbol: llvm::Module::dump() const". Use Module::print()
+which is always available and gives the same output.
+
+Upstream-Status: Inappropriate [oe specific]
+
+Signed-off-by: Yogesh Tyagi <yogesh.tyagi@intel.com>
+---
+ IGC/AdaptorOCL/dllInterfaceCompute.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/IGC/AdaptorOCL/dllInterfaceCompute.cpp b/IGC/AdaptorOCL/dllInterfaceCompute.cpp
+index 07ee32b..619c1da 100644
+--- a/IGC/AdaptorOCL/dllInterfaceCompute.cpp
++++ b/IGC/AdaptorOCL/dllInterfaceCompute.cpp
+@@ -492,7 +492,7 @@ bool TranslateSPIRVToLLVM(const STB_TranslateInputArgs &InputArgs, llvm::LLVMCon
+     GenerateSPIRVExtensionsMD(Context, *LLVMModule, SPIRVBinary.str());
+ 
+     if (IGC_IS_FLAG_ENABLED(ShaderDumpTranslationOnly))
+-      LLVMModule->dump();
++      LLVMModule->print(llvm::errs(), nullptr);
+   }
+ 
+   return success;
+-- 
+2.34.1

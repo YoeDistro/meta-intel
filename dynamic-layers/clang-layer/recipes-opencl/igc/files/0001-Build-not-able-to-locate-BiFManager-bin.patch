@@ -9,7 +9,7 @@ run with "cmake -P", CMAKE_CROSSCOMPILING_EMULATOR is not applied
 automatically, so the cross built BiFManager-bin cannot locate its
 target sysroot libraries and silently fails to produce OCLBiFImpl.h.
 
-Forward the cross compiling emulator (the qemu wrapper) into the script
+Forward the cross compiling emulator (the qemu wrapper) into the BiF config
 and prepend it to the BiFManager-bin invocation so the tool runs under
 qemu during a cross build. When building natively the emulator variable
 is empty and expands to nothing.
@@ -18,34 +18,35 @@ Upstream-Status: Inappropriate [oe specific]
 
 Signed-off-by: Yogesh Tyagi <yogesh.tyagi@intel.com>
 ---
- IGC/BiFModule/cmake/BiFBuildBitcode.cmake | 2 +-
- IGC/BiFModule/cmake/BiFModuleCache.cmake  | 1 +
- 2 files changed, 2 insertions(+), 1 deletion(-)
+  IGC/BiFModule/cmake/BiFBuildBitcode.cmake | 2 +-
+  IGC/BiFModule/cmake/BiFModuleCache.cmake  | 2 +-
+  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/IGC/BiFModule/cmake/BiFBuildBitcode.cmake b/IGC/BiFModule/cmake/BiFBuildBitcode.cmake
-index 2a68f8cda..eef638286 100644
+index 263ba04..be38d7c 100644
 --- a/IGC/BiFModule/cmake/BiFBuildBitcode.cmake
 +++ b/IGC/BiFModule/cmake/BiFBuildBitcode.cmake
-@@ -520,7 +520,7 @@ igc_bif_build_bc(
+@@ -529,7 +529,7 @@ igc_bif_build_bc(
  )
  
  execute_process(
 -    COMMAND ${BiFManager-bin} "${IGC_BUILD__BIF_DIR}/OCLBiFImpl.bc" "${IGC_BUILD__BIF_DIR}/IGCsize_t_32.bc" "${IGC_BUILD__BIF_DIR}/IGCsize_t_64.bc" "${IGC_BUILD__BIF_DIR}/OCLBiFImpl.bifbc" "${IGC_BUILD__BIF_DIR}/OCLBiFImpl.h"
-+    COMMAND ${IGC_CROSSCOMPILING_EMULATOR} ${BiFManager-bin} "${IGC_BUILD__BIF_DIR}/OCLBiFImpl.bc" "${IGC_BUILD__BIF_DIR}/IGCsize_t_32.bc" "${IGC_BUILD__BIF_DIR}/IGCsize_t_64.bc" "${IGC_BUILD__BIF_DIR}/OCLBiFImpl.bifbc" "${IGC_BUILD__BIF_DIR}/OCLBiFImpl.h"
++    COMMAND ${CMAKE_CROSSCOMPILING_EMULATOR} ${BiFManager-bin} "${IGC_BUILD__BIF_DIR}/OCLBiFImpl.bc" "${IGC_BUILD__BIF_DIR}/IGCsize_t_32.bc" "${IGC_BUILD__BIF_DIR}/IGCsize_t_64.bc" "${IGC_BUILD__BIF_DIR}/OCLBiFImpl.bifbc" "${IGC_BUILD__BIF_DIR}/OCLBiFImpl.h"
    COMMAND_ECHO STDOUT
  )
  message("[IGC\\BiFModuleCache] - Buidling from source end")
 diff --git a/IGC/BiFModule/cmake/BiFModuleCache.cmake b/IGC/BiFModule/cmake/BiFModuleCache.cmake
-index 225dfa25b..81e803135 100644
+index d08e02e..5093f44 100644
 --- a/IGC/BiFModule/cmake/BiFModuleCache.cmake
 +++ b/IGC/BiFModule/cmake/BiFModuleCache.cmake
-@@ -122,6 +122,7 @@ function(build_bif_bitcode bifModuleDepends)
-             -DPYTHON_EXECUTABLE="${PYTHON_EXECUTABLE}"
-             -Dclang-tool=$<TARGET_FILE:clang-tool>
-             -DBiFManager-bin=$<TARGET_FILE:BiFManager-bin>
-+            -DIGC_CROSSCOMPILING_EMULATOR=${CMAKE_CROSSCOMPILING_EMULATOR}
-             -DIGC_BUILD__BIF_ROOT_DIR="${IGC_BUILD__BIF_ROOT_DIR}"
-             -DVME_TYPES_DEFINED="${VME_TYPES_DEFINED}"
-             -DBIF_BINARY_DIR="${CMAKE_CURRENT_BINARY_DIR}"
+@@ -80,7 +80,7 @@ function(build_bif_bitcode)
+       IGC_BUILD__BIF_OCL_SHARED_INC IGC_BUILD__BIF_OCL_SHARED_INC_PRE_RELEASE
+       IGC_OPTION__BIF_SRC_OCL_DIR IGC_OPTION__ENABLE_BF16_BIF IGC_OPTION__BIF_UPDATE_IR
+       _PRE_RELEASE_CL IGC_SOURCE_DIR CL_OPTIONS IGC_BUILD__BIF_OCL_INCLUDES PYTHON_EXECUTABLE
+-      BIF_BINARY_DIR LLVM_VERSION_MAJOR LLVM_VERSION_MINOR LLVM_VERSION_PATCH opencl-header BIF_ARCH BiFModuleCacheTarget IGC_BIF_TOOLS IGC_BIF_TOOL_SOURCES IGC_BIF_HASHED_OPTIONS)
++      BIF_BINARY_DIR CMAKE_CROSSCOMPILING_EMULATOR LLVM_VERSION_MAJOR LLVM_VERSION_MINOR LLVM_VERSION_PATCH opencl-header BIF_ARCH BiFModuleCacheTarget IGC_BIF_TOOLS IGC_BIF_TOOL_SOURCES IGC_BIF_HASHED_OPTIONS)
+   set(config)
+   foreach(variable IN LISTS configVariables)
+     string(APPEND config "set(${variable} [==[${${variable}}]==])\n")
 -- 
 2.34.1

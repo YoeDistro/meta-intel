@@ -11,11 +11,11 @@ Signed-off-by: Yogesh Tyagi <yogesh.tyagi@intel.com>
  IGC/cmake/IRBuilderGeneratorCodeGen.cmake | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/IGC/cmake/IRBuilderGeneratorCodeGen.cmake b/IGC/cmake/IRBuilderGeneratorCodeGen.cmake
-index 00d5dbf0b..27de79a95 100644
---- a/IGC/cmake/IRBuilderGeneratorCodeGen.cmake
-+++ b/IGC/cmake/IRBuilderGeneratorCodeGen.cmake
-@@ -52,7 +52,7 @@ function(generate_irbuilder_headers)
+Index: intel-graphics-compiler-2.43.9/IGC/cmake/IRBuilderGeneratorCodeGen.cmake
+===================================================================
+--- intel-graphics-compiler-2.43.9.orig/IGC/cmake/IRBuilderGeneratorCodeGen.cmake	2026-12-16 15:15:43.688285496 +0800
++++ intel-graphics-compiler-2.43.9/IGC/cmake/IRBuilderGeneratorCodeGen.cmake	2026-12-16 15:15:44.069285515 +0800
+@@ -53,7 +53,7 @@
          add_custom_command(
              OUTPUT ${DESC_HEADER_PATH}
              COMMAND
@@ -24,24 +24,21 @@ index 00d5dbf0b..27de79a95 100644
                  --yaml-path=${ARG_YAML_PATH}
                  --gen-desc=${DESC_HEADER_PATH}
              COMMENT "[${ARG_NAME}] Generating descriptor header ${DESC_HEADER_PATH}"
-@@ -137,7 +137,7 @@ function(generate_irbuilder_headers)
+@@ -167,7 +167,7 @@
      add_custom_command(
          OUTPUT ${PRIVATE_HEADER_PATH}
          COMMAND
 -            $<TARGET_FILE:IRBuilderGenerator>
 +            IRBuilderGenerator
              --scope=private
+             ${TEST_CALL_FLAGS}
              ${MANGLE_NAMES_FLAG}
-             ${YAML_PATH_FLAG}
-@@ -152,7 +152,7 @@ function(generate_irbuilder_headers)
+@@ -183,7 +183,7 @@
      add_custom_command(
          OUTPUT ${PUBLIC_HEADER_PATH}
          COMMAND
 -            $<TARGET_FILE:IRBuilderGenerator>
 +            IRBuilderGenerator
              --scope=public
+             ${TEST_CALL_FLAGS}
              ${MANGLE_NAMES_FLAG}
-             ${YAML_PATH_FLAG}
--- 
-2.43.0
-
