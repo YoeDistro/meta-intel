@@ -24,16 +24,15 @@ diff --git a/tools/perf/Makefile.perf b/tools/perf/Makefile.perf
 index 8f738e11356d..ee945d8e3996 100644
 --- a/tools/perf/Makefile.perf
 +++ b/tools/perf/Makefile.perf
-@@ -1022,7 +1022,7 @@ install-bin: install-tools install-tests install-traceevent-plugins
+@@ -1174,7 +1174,7 @@ install-bin: install-tools install-tests
  install: install-bin try-install-man
  
  install-python_ext:
--	$(PYTHON_WORD) util/setup.py --quiet install --root='/$(DESTDIR_SQ)'
-+	$(PYTHON_WORD) util/setup.py --quiet install --prefix='$(DESTDIR_SQ)/usr'
+-	$(PYTHON_WORD) util/setup.py $(python_setup_quiet) install --root='/$(DESTDIR_SQ)'
++	$(PYTHON_WORD) util/setup.py $(python_setup_quiet) install --prefix='$(DESTDIR_SQ)/usr'
  
  # 'make install-doc' should call 'make -C Documentation install'
  $(INSTALL_DOC_TARGETS):
 -- 
 cgit 
-
 
