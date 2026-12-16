@@ -23,10 +23,10 @@ SRC_URI += "git://github.com/llvm/llvm-project.git;protocol=https;nobranch=1;nam
             git://github.com/KhronosGroup/SPIRV-LLVM-Translator.git;protocol=https;nobranch=1;name=spirv;destsuffix=git/SPIRV-LLVM-Translator \
             "
 
-SRCREV_ispc = "c6adb4f86f5678ce6c41951b1e2b59f727455697"
-SRCREV_llvm = "6be53ab5da701ca6939c818fbe8cdbb633ab2409"
-SRCREV_vc = "c9c1011e61c5aaa30c421d1feaedc7c74a9b67c1"
-SRCREV_spirv = "5b7e49f0aebe7a64f2da82a3525d8468b174ba46"
+SRCREV_ispc = "2b17b0ef24032610a56c6214d208e45880b5e5de"
+SRCREV_llvm = "85ac560262434c9ccfc0c183ec22d4138ed647fb"
+SRCREV_vc = "e2bb84f509f613b0e36bd131c3a90800b4fe8f88"
+SRCREV_spirv = "e65dde28ce8f12ef7245914fa2850260328669e4"
 
 SRCREV_FORMAT = "ispc_llvm_vc_spirv"
 
@@ -85,7 +85,7 @@ EXTRA_OECMAKE += " \
                   -DVC_INTRINSICS_SHA=${SRCREV_vc} \
                   -DSPIRV_TRANSLATOR_URL=${UNPACKDIR}/git/SPIRV-LLVM-Translator \
                   -DSPIRV_TRANSLATOR_SHA=${SRCREV_spirv} \
-                  -DSPIRV_TRANSLATOR_BRANCH=llvm_release_231 \
+                  -DSPIRV_TRANSLATOR_BRANCH=llvm_release_230 \
                   -DISPC_CORPUS_URL=null \
                   -DISPC_CROSS=ON \
                   -DISPCRT_BUILD_TASK_MODEL=Threads \
