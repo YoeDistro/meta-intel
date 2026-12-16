@@ -20,7 +20,7 @@ RDEPENDS:${PN} += "intel-media-driver"
 SRC_URI = "git://github.com/intel/vpl-gpu-rt.git;protocol=https;nobranch=1;lfs=0 \
           "
 
-SRCREV = "2943e13f768add00b5391858e8fc193f6d22c40a"
+SRCREV = "421ac1fee29038d54be52a179fceab8b1175353f"
 
 FILES:${PN} += " \
                 ${libdir}/libmfx-gen/enctools.so \
