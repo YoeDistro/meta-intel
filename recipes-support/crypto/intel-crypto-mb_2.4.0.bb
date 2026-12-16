@@ -13,7 +13,7 @@ SRC_URI = "git://github.com/intel/ipp-crypto;protocol=https;nobranch=1 \
            file://0002-cmake-exclude-Yocto-build-flags.patch;striplevel=4 \
            file://0001-crypto-mb-Make-sure-libs-are-installed-correctly.patch;striplevel=4 \
            "
-SRCREV = "afe5ee9a38d57da0ffa37df789ecd1261cbfa2ed"
+SRCREV = "d9ac7a1dbe2276fd69bb637f23288858a03fbb8b"
 
 # Upstream switched to semantic-versioned vX.Y.Z tags; ignore the legacy
 # ippcp_YYYY.* tags which otherwise sort as a higher (bogus) version.
