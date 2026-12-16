@@ -13,7 +13,7 @@ LIC_FILES_CHKSUM = "file://${UNPACKDIR}/${BP}/COPYING;md5=a216b4192dc6b777b6f0db
 SRC_URI = "https://github.com/intel/ethernet-linux-ixgbevf/releases/download/v${PV}/${BP}.tar.gz \
            "
 
-SRC_URI[sha256sum] = "e78708c029ed6ad479fbf81c16e828e4f38aa8c2f36365f133ef55ada722129f"
+SRC_URI[sha256sum] = "525468a6fdc8a23012726ccf72290113c496d1f3b270dcb144fae8f830f1d627"
 
 # GitHub no longer renders release-asset filenames in the static HTML, so
 # match the release-tag links (vX.Y.Z) instead.
