@@ -13,30 +13,21 @@ Signed-off-by: Naveen Saini <naveen.kumar.saini@intel.com>
 Signed-off-by: Dongwon Kim <dongwon.kim@intel.com>
 Signed-off-by: Yogesh Tyagi <yogesh.tyagi@intel.com>
 ---
- shared/source/built_ins/kernels/CMakeLists.txt | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ shared/source/built_ins/kernels/CMakeLists.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/shared/source/built_ins/kernels/CMakeLists.txt b/shared/source/built_ins/kernels/CMakeLists.txt
-index 469f2f90b5..97dd508a8f 100644
+index b9b66bb..0903684 100644
 --- a/shared/source/built_ins/kernels/CMakeLists.txt
 +++ b/shared/source/built_ins/kernels/CMakeLists.txt
-@@ -77,7 +77,7 @@ function(compile_builtin_with_prefix core_type platform_it builtin bits builtin_
+@@ -149,7 +149,7 @@ function(generate_builtin_groups_cpps type output_list)
+       endif()
        add_custom_command(
                           OUTPUT ${OUTPUT_FILE_CPP}
-                          COMMAND ${ocloc_cmd_prefix} -q -file ${absolute_filepath_spv} -spirv_input -device ${RELEASE} -heapless_mode ${heapless_flag} ${builtin_options} -${bits} -stateful_address_mode ${stateful_addr_mode} -output ${mode_prefix}_${BASENAME}_${RELEASE_FILENAME} -output_no_suffix -out_dir ${OUTPUTDIR} ${internal_options} -options "$<JOIN:${__ocloc__options__}, >"
--                         COMMAND $<TARGET_FILE:cpp_generate_tool> --file ${BINARY_OUTPUT}.bin --output ${TEMP_OUTPUT_FILE_CPP} --array ${mode_prefix}_${BASENAME} --device ${RELEASE_FILENAME}
-+                         COMMAND cpp_generate_tool --file ${BINARY_OUTPUT}.bin --output ${TEMP_OUTPUT_FILE_CPP} --array ${mode_prefix}_${BASENAME} --device ${RELEASE_FILENAME}
-                          COMMAND ${CMAKE_COMMAND} -E rename ${TEMP_OUTPUT_FILE_CPP} ${OUTPUT_FILE_CPP}
+-                         COMMAND $<TARGET_FILE:cpp_generate_tool> --list ${LIST_FILE} --output ${OUTPUTDIR}/__${OUTPUTNAME} ${DEVICE_OPTION}
++                         COMMAND cpp_generate_tool --list ${LIST_FILE} --output ${OUTPUTDIR}/__${OUTPUTNAME} ${DEVICE_OPTION}
+                          COMMAND ${CMAKE_COMMAND} -E rename ${OUTPUTDIR}/__${OUTPUTNAME} ${OUTPUT_FILE_CPP}
                           WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-                          DEPENDS ${OUTPUT_FILE_SPV} ocloc copy_compiler_files ${OUTPUT_FILES_BINARIES_PREV} cpp_generate_tool
-@@ -136,7 +136,7 @@ function(generate_cpp_spirv builtin mode_prefix builtin_options is_wide)
-     add_custom_command(
-                        OUTPUT ${OUTPUT_FILE_CPP}
-                        COMMAND ${ocloc_cmd_prefix} -q -spv_only -file "${absolute_filepath}" -out_dir "${OUTPUTDIR}" -output "${mode_prefix}_${BASENAME}" ${builtin_options} -output_no_suffix -options "${KERNEL_OPTIONS}"
--                       COMMAND $<TARGET_FILE:cpp_generate_tool> --file ${GENERATED_SPV_INPUT} --output ${TEMP_OUTPUT_FILE_CPP} --array ${mode_prefix}_${BASENAME}
-+                       COMMAND cpp_generate_tool --file ${GENERATED_SPV_INPUT} --output ${TEMP_OUTPUT_FILE_CPP} --array ${mode_prefix}_${BASENAME}
-                        COMMAND ${CMAKE_COMMAND} -E rename ${TEMP_OUTPUT_FILE_CPP} ${OUTPUT_FILE_CPP}
-                        WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-                        DEPENDS ${INPUT_FILENAME} ocloc copy_compiler_files ${OUTPUT_FILES_SPIRV_PREV} cpp_generate_tool
+                          DEPENDS ${LIST_FILE} ${INPUTS} cpp_generate_tool
 -- 
 2.34.1
