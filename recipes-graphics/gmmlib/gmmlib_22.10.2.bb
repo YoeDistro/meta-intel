@@ -10,7 +10,7 @@ SRC_URI = " \
             git://github.com/intel/gmmlib.git;protocol=https;branch=master \
             "
 
-SRCREV = "676054be32ac9c8df0cb6366a95c96f300b5aa06"
+SRCREV = "e1dd4ab0c6f3d50d6e091b6717d8ea0fab34dab8"
 
 COMPATIBLE_HOST:x86-x32 = "null"
 
