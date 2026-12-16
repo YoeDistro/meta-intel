@@ -5,13 +5,13 @@ library or it can be partially or fully integrated into your tool."
 HOMEPAGE = "https://github.com/intel/libipt"
 
 LICENSE  = "BSD-3-Clause"
-LIC_FILES_CHKSUM = "file://LICENSE;md5=fcee2b5da70c8e2e58c5f4d1f2d5788a"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=b5e99df50970fb1285f0b719fa0ae49a"
 
 inherit pkgconfig cmake
 
 SRC_URI = "git://github.com/intel/libipt.git;protocol=https;branch=stable/v2.2"
 
-SRCREV = "eecdf779a35384235d3c32a6213024f53368cb60"
+SRCREV = "d26d6b5d97568c1e6fcd0c4fd2da14cbacd748e4"
 
 EXTRA_OECMAKE += " \
                   -DPTDUMP=ON  \
