@@ -13,7 +13,7 @@ inherit cmake
 SRC_URI = "git://github.com/intel/metee.git;branch=master;protocol=https \
            file://0001-Suppress-sign-conversion-warning-only-for-ioctl-call.patch \
 "
-SRCREV = "2e9390294f47c3d88590cb4a6e0293e31fd4a9db"
+SRCREV = "15e93551dcaffb04b71b659475f72b1664305f87"
 
 # Upstream CMake only installs the C metee.h public header. Consumers such
 # as lms include the header-only C++ wrapper <meteepp.h>, so install it
