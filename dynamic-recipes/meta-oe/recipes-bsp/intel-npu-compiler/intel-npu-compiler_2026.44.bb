@@ -14,14 +14,14 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=cd138861074d78d2246b6b201dae268d"
 # The compiler release must match the one pinned by the linux-npu-driver
 # release (NPU_COMPILER_TAG in compiler/compiler_source.cmake). The driver
 # checks the compiler API major version at runtime.
-NPU_COMPILER_TAG = "npu_ud_2026_28_rc1"
-NPU_COMPILER_REV = "6a7a7c531f54baed1dddfda1b80299413c4c6943"
-NPU_COMPILER_PKG = "l_vpux_compiler_l0_linux_ubuntu_24_04-7_8_0-Release_dyntbb_postcommit_cid_${NPU_COMPILER_REV}_260720_0915"
+NPU_COMPILER_TAG = "npu_ud_2026_44_rc1"
+NPU_COMPILER_REV = "fb82376a2eaa7e2b418e661443f660847301b03a"
+NPU_COMPILER_PKG = "l_vpux_compiler_l0_linux_ubuntu_24_04-7_10_1-Release_dyntbb_postcommit_cid_${NPU_COMPILER_REV}_261112_1135"
 
 SRC_URI = "https://github.com/openvinotoolkit/npu_compiler/releases/download/${NPU_COMPILER_TAG}/${NPU_COMPILER_PKG}.tar.gz;name=cid;subdir=${BP} \
            https://raw.githubusercontent.com/openvinotoolkit/npu_compiler/${NPU_COMPILER_TAG}/LICENSE;name=license;subdir=${BP} \
           "
-SRC_URI[cid.sha256sum] = "0cdc7af33ac29f9f679028dccb1a418c53bae46ef5e74fdd74aa41a1da0165dc"
+SRC_URI[cid.sha256sum] = "4208f9dcfe2632df834db37097021df82b5d4f01be33e94fd320b9419c5cd41d"
 SRC_URI[license.sha256sum] = "9ae406b07d50d65dcdae0de9286c0a56f52f5159d7f4df05a345409be8cd262c"
 
 S = "${UNPACKDIR}/${BP}"
