@@ -16,7 +16,7 @@ LIC_FILES_CHKSUM = "file://license;md5=d8405101ec6e90c1d84b082b0c40c721"
 SRC_URI = "git://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files.git;protocol=https;branch=main \
            "
 
-SRCREV = "98f8d817ca3d560c48ae988bd805d1b53b48a631"
+SRCREV = "d71fe4e2f0f70a49ebbac7f2c7e915f181361974"
 
 DEPENDS = "iucode-tool-native"
 
