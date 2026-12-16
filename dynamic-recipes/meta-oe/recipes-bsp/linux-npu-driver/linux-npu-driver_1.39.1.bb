@@ -15,11 +15,11 @@ SRC_URI = "git://github.com/intel/linux-npu-driver.git;protocol=https;name=linux
             file://0002-cmake-do-not-error-on-missing-field-initializers.patch \
         "
 
-SRCREV_linux-npu-driver = "fd49947db934dc67dda6f4287cec2664a303df27"
-SRCREV_npu-compiler-elf = "a301d97e0717fb797c79ec51f8cdc13152878700"
+SRCREV_linux-npu-driver = "ad10c532ab076ecd89473366a8e488a2944d524b"
+SRCREV_npu-compiler-elf = "5f0cf383811c2481fac8799b31bbe88d83e1562d"
 SRCREV_yaml-cpp = "f7320141120f720aecc4c32be25586e7da9eb978"
-SRCREV_lzvext = "f9ad3bf89c2418d714aef2e6b96a5aafb12a1971"
-SRCREV_googletest = "b514bdc898e2951020cbdca1304b75f5950d1f59"
+SRCREV_lzvext = "ddbf8d65e2e22150e23efd383839aa80f84d4dac"
+SRCREV_googletest = "063de7e9578f82b369302001269680b4b1553359"
 SRCREV_FORMAT = "linux-npu-driver_npu-compiler-elf_yaml-cpp_lzvext_googletest"
 
 inherit cmake pkgconfig
