@@ -23,7 +23,7 @@ SRC_URI = "git://github.com/intel/media-driver.git;protocol=https;nobranch=1 \
            file://0004-Fix-failed-4k-videowalll-test-case-and-color-corrupt.patch \
           "
 
-SRCREV = "dcccc9f760fd03e34b528b70b954c301ce509901"
+SRCREV = "56103ea61e4aa086c7d93ed18ee7e87784292ff3"
 
 # media-driver 26.x adds 700+ per-platform include dirs. With the default
 # long source path (${BP}) this overflows GCC's COLLECT_GCC_OPTIONS env
