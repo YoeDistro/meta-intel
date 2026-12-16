@@ -31,7 +31,7 @@ embree_fix_isa_dummy_paths() {
 }
 
 SRC_URI = "git://github.com/embree/embree.git;protocol=https;branch=master"
-SRCREV = "f590db83ef6559387df7f6d8725c34fb7acf851d"
+SRCREV = "3b7e4ee746ce8ed25b206fb2f4d2709e9f8109ce"
 
 COMPATIBLE_HOST = '(x86_64).*-linux'
 COMPATIBLE_HOST:libc-musl = "null"
