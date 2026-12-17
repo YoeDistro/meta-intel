@@ -40,6 +40,6 @@ PACKAGES += "${PN}-script"
 
 FILES:${PN}-script += "${sysconfdir}/network/set_irq_affinity"
 
-EXCLUDE_FROM_WORLD = "1"
+EXCLUDE_FROM_WORLD = "True"
 
 CVE_STATUS[CVE-2015-1142857] = "fixed-version: Fixed from version 4.4-rc1"

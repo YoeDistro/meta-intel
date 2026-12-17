@@ -18,7 +18,7 @@ SRC_URI = "git://github.com/intel/isa-l.git;branch=master;protocol=https"
 EXTRA_OECONF += "--enable-programs"
 
 DEPENDS = "nasm-native"
-AS[unexport] = "1"
+AS[unexport] = "True"
 
 TARGET_CC_ARCH += "${LDFLAGS}"
 

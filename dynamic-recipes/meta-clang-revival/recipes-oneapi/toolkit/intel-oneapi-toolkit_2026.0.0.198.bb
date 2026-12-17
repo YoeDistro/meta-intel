@@ -41,8 +41,8 @@ inherit bin_package
 
 B = "${WORKDIR}/build"
 
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
-INHIBIT_SYSROOT_STRIP = "1"
+INHIBIT_PACKAGE_DEBUG_SPLIT = "True"
+INHIBIT_SYSROOT_STRIP = "True"
 SKIP_FILEDEPS:${PN} = "1"
 SKIP_FILEDEPS:${PN}-runtime = "1"
 SKIP_FILEDEPS:${PN}-compiler = "1"
@@ -86,7 +86,7 @@ INSANE_SKIP:${PN}-vtune += "${ONEAPI_INSANE}"
 INSANE_SKIP:${PN}-onednn += "${ONEAPI_INSANE}"
 
 FILES_SOLIBSDEV = ""
-EXCLUDE_FROM_SHLIBS = "1"
+EXCLUDE_FROM_SHLIBS = "True"
 PACKAGE_DEBUG_FLAGS = ""
 
 # Versions of components used in do_install runtime registration.
@@ -136,7 +136,7 @@ do_unpack_vendor() {
         \( -name '*.sh' -o -name '*.cfg' -o -name 'modulefiles-setup.sh' \) \
         -exec sed -i "s|${ONEAPI_STAGE}/opt/intel/oneapi|/opt/intel/oneapi|g" {} +
 }
-do_unpack_vendor[network] = "0"
+do_unpack_vendor[network] = "False"
 do_unpack_vendor[cleandirs] = "${B}"
 addtask unpack_vendor after do_patch before do_install
 

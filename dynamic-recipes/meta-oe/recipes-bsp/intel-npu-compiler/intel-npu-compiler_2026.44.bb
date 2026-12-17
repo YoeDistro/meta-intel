@@ -35,8 +35,8 @@ COMPATIBLE_HOST:libc-musl = 'null'
 # Version follows the linux-npu-driver release, not the latest upstream tag.
 RECIPE_NO_UPDATE_REASON = "Must be bumped together with linux-npu-driver (NPU_COMPILER_TAG)"
 
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
+do_configure[noexec] = "True"
+do_compile[noexec] = "True"
 
 do_install() {
     install -d ${D}${libdir}

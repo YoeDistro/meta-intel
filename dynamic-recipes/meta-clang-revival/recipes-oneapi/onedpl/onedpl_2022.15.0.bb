@@ -13,8 +13,8 @@ SRC_URI = "git://github.com/uxlfoundation/oneDPL.git;protocol=https;branch=relea
             "
 SRCREV = "309ed5bc7146eb50d4be98418951ef88f47a3534"
 
-do_compile[noexec] = "1"
-do_configure[noexec] = "1"
+do_compile[noexec] = "True"
+do_configure[noexec] = "True"
 
 do_install() {
      install -d -m 755 ${D}${includedir}/onedpl

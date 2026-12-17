@@ -17,8 +17,8 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=ef7fba7be2819ac13aaf5d0f842ce5d9"
 inherit python3native
 BBCLASSEXTEND = "native"
 
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
+do_configure[noexec] = "True"
+do_compile[noexec] = "True"
 do_install() {
 	install -m 755 -d ${D}${libexecdir}/slimboot/Tools
 	install -m 755 ${S}/BootloaderCorePkg/Tools/*.py ${D}${libexecdir}/slimboot/Tools
