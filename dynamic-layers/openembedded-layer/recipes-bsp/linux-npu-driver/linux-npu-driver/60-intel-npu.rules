@@ -1,0 +1,2 @@
+# Give the "render" group access to Intel NPU (accel subsystem) devices.
+SUBSYSTEM=="accel", KERNEL=="accel*", GROUP="render", MODE="0660"
