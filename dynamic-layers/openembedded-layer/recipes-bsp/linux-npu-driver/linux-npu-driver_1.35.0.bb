@@ -13,6 +13,7 @@ SRC_URI = "git://github.com/intel/linux-npu-driver.git;protocol=https;name=linux
             git://github.com/google/googletest.git;protocol=https;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/third_party/googletest;name=googletest;nobranch=1 \
             file://0001-linux-npu-driver-fix-multilib-install-issue.patch \
             file://0002-cmake-do-not-error-on-missing-field-initializers.patch \
+            file://60-intel-npu.rules \
         "
 
 SRCREV_linux-npu-driver = "fd49947db934dc67dda6f4287cec2664a303df27"
@@ -22,14 +23,23 @@ SRCREV_lzvext = "f9ad3bf89c2418d714aef2e6b96a5aafb12a1971"
 SRCREV_googletest = "b514bdc898e2951020cbdca1304b75f5950d1f59"
 SRCREV_FORMAT = "linux-npu-driver_npu-compiler-elf_yaml-cpp_lzvext_googletest"
 
-inherit cmake pkgconfig
+inherit cmake pkgconfig useradd
 
 # Upstream installs the NPU firmware under a dedicated "fw-npu" CMake component
 # marked EXCLUDE_FROM_ALL, so the default "cmake --install" skips it and the
 # ${PN}-firmware package ends up empty. Install that component explicitly.
 do_install:append() {
     DESTDIR='${D}' cmake --install '${B}' --component fw-npu
+
+    # Non-root access to /dev/accel/accel*: put the device in the "render" group.
+    # (Only systemd's udev creates/uses this group by default; sysvinit/eudev
+    # images have neither the group nor a rule for the accel subsystem.)
+    install -d ${D}${nonarch_base_libdir}/udev/rules.d
+    install -m 0644 ${UNPACKDIR}/60-intel-npu.rules ${D}${nonarch_base_libdir}/udev/rules.d/60-intel-npu.rules
 }
+
+USERADD_PACKAGES = "${PN}"
+GROUPADD_PARAM:${PN} = "-r render"
 
 COMPATIBLE_HOST = '(x86_64).*-linux'
 COMPATIBLE_HOST:libc-musl = 'null'
@@ -50,6 +60,7 @@ PACKAGES =+ "${PN}-firmware ${PN}-tests"
 # Without it the driver cannot compile models (precompiled blobs still work).
 RRECOMMENDS:${PN} += "intel-npu-compiler"
 
+FILES:${PN} += "${nonarch_base_libdir}/udev/rules.d/60-intel-npu.rules"
 FILES:${PN}-firmware = "${nonarch_base_libdir}/firmware/updates/intel/vpu/*"
 FILES:${PN}-tests = "${bindir}"
 
